@@ -25,136 +25,171 @@
             <div class="w-32 h-32 sm:w-36 sm:h-36 mx-auto mb-4 rounded-full bg-white border-4 border-white shadow-[0_14px_28px_rgba(255,255,255,0.45)] flex items-center justify-center overflow-hidden">
                 <img src="image/Logo.jpg" alt="ໂລໂກ້" class="w-full h-full object-cover rounded-full">
             </div>
-            <h1 class="text-[21px] sm:text-2xl font-bold tracking-tight whitespace-nowrap">ແບບຟອມລົງທະບຽນຮຽນອອນໄລນ໌</h1>
+            <h1 class="text-[19px] sm:text-2xl font-bold tracking-tight whitespace-nowrap">ແບບຟອມລົງທະບຽນຮຽນອອນໄລນ໌</h1>
             <p class="text-blue-100 text-[14px] sm:text-base mt-1.5 font-medium whitespace-nowrap">ຕິວເຕີ້ເຢີມົວ • ສອນເພີ່ມກຽມນັກຮຽນເກັ່ງ</p>
         </div>
 
         <!-- ຕົວຟອມ -->
-        <form id="registrationForm" class="px-3.5 py-6 sm:p-8 space-y-6 sm:space-y-7">
-            
-            <!-- ຂໍ້ມູນສ່ວນຕົວ -->
-            <div class="space-y-4 sm:space-y-5">
-                <div class="flex items-center gap-3">
-                    <div class="w-9 h-9 rounded-lg bg-blue-100 text-blue-600 flex items-center justify-center">
-                        <i class="fa-solid fa-user text-lg"></i>
+        <form id="registrationForm" class="px-3.5 py-6 sm:p-8">
+
+            <!-- ================= ໜ້າທີ 1: ຂໍ້ມູນສ່ວນຕົວ, ທີ່ຢູ່, ຊ່ອງທາງຕິດຕໍ່ ================= -->
+            <div id="step1" class="space-y-6 sm:space-y-7">
+                
+                <!-- ຂໍ້ມູນສ່ວນຕົວ -->
+                <div class="space-y-4 sm:space-y-5">
+                    <div class="flex items-center gap-3">
+                        <div class="w-9 h-9 rounded-lg bg-blue-100 text-blue-600 flex items-center justify-center">
+                            <i class="fa-solid fa-user text-lg"></i>
+                        </div>
+                        <h2 class="text-[17px] font-bold text-indigo-950">ຂໍ້ມູນສ່ວນຕົວ</h2>
                     </div>
-                    <h2 class="text-[15px] font-bold text-indigo-950">ຂໍ້ມູນສ່ວນຕົວ</h2>
-                </div>
 
-                <!-- ຊື່ ແລະ ນາມສະກຸນ -->
-                <div id="box-fullname" class="relative rounded-xl border border-slate-300 bg-white transition-all duration-200">
-                    <label for="fullname" id="label-fullname"
-                        class="pointer-events-none absolute left-11 top-1/2 -translate-y-1/2 text-[15px] text-slate-400 bg-white px-1.5 transition-all duration-200">
-                        ຊື່ ແລະ ນາມສະກຸນ
-                    </label>
-                    <span class="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-4 text-slate-400">
-                        <i class="fa-solid fa-user text-base"></i>
-                    </span>
-                    <input type="text" id="fullname" name="fullname" required
-                        class="w-full pl-11 pr-4 py-3.5 rounded-xl bg-transparent text-slate-800 text-[15px] placeholder:text-slate-400 focus:outline-none">
-                </div>
-
-                <!-- ໂຮງຮຽນ -->
-                <div id="box-school" class="relative rounded-xl border border-slate-300 bg-white transition-all duration-200">
-                    <label for="school" id="label-school"
-                        class="pointer-events-none absolute left-11 top-1/2 -translate-y-1/2 text-[15px] text-slate-400 bg-white px-1.5 transition-all duration-200">
-                        ໂຮງຮຽນ
-                    </label>
-                    <span class="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-4 text-slate-400">
-                        <i class="fa-solid fa-school text-base"></i>
-                    </span>
-                    <input type="text" id="school" name="school" required
-                        class="w-full pl-11 pr-4 py-3.5 rounded-xl bg-transparent text-slate-800 text-[15px] placeholder:text-slate-400 focus:outline-none">
-                </div>
-            </div>
-
-            <!-- ທີ່ຢູ່ປັດຈຸບັນ -->
-            <div class="space-y-4 sm:space-y-5">
-                <div class="flex items-center gap-3">
-                    <div class="w-9 h-9 rounded-lg bg-rose-100 text-rose-600 flex items-center justify-center">
-                        <i class="fa-solid fa-location-dot text-lg"></i>
+                    <!-- ຊື່ ແລະ ນາມສະກຸນ -->
+                    <div id="box-fullname" class="relative rounded-xl border border-slate-300 bg-white transition-all duration-200">
+                        <label for="fullname" id="label-fullname"
+                            class="pointer-events-none absolute left-11 top-1/2 -translate-y-1/2 text-[15px] text-slate-400 bg-white px-1.5 transition-all duration-200">
+                            ຊື່ ແລະ ນາມສະກຸນ
+                        </label>
+                        <span class="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-4 text-slate-400">
+                            <i class="fa-solid fa-user text-base"></i>
+                        </span>
+                        <input type="text" id="fullname" name="fullname"
+                            class="w-full pl-11 pr-4 py-3.5 rounded-xl bg-transparent text-slate-800 text-[15px] placeholder:text-slate-400 focus:outline-none">
                     </div>
-                    <h2 class="text-[15px] font-bold text-indigo-950">ທີ່ຢູ່ປັດຈຸບັນ</h2>
+
+                    <!-- ໂຮງຮຽນ -->
+                    <div id="box-school" class="relative rounded-xl border border-slate-300 bg-white transition-all duration-200">
+                        <label for="school" id="label-school"
+                            class="pointer-events-none absolute left-11 top-1/2 -translate-y-1/2 text-[15px] text-slate-400 bg-white px-1.5 transition-all duration-200">
+                            ໂຮງຮຽນ
+                        </label>
+                        <span class="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-4 text-slate-400">
+                            <i class="fa-solid fa-school text-base"></i>
+                        </span>
+                        <input type="text" id="school" name="school"
+                            class="w-full pl-11 pr-4 py-3.5 rounded-xl bg-transparent text-slate-800 text-[15px] placeholder:text-slate-400 focus:outline-none">
+                    </div>
                 </div>
 
-                <!-- ແຂວງ (Dropdown ສູງສຸດ 5 ລາຍການ + ລູກເລື່ອນ) -->
-                <div id="box-province" class="relative rounded-xl border border-slate-300 bg-white transition-all duration-200">
-                    <label for="provinceBtn" id="label-province"
-                        class="pointer-events-none absolute left-4 -top-2.5 text-[13px] font-medium text-blue-600 bg-white px-1.5 transition-all duration-200 z-10">
-                        ແຂວງ
-                    </label>
-                    <input type="hidden" id="province" name="province" required>
-                    <button type="button" id="provinceBtn"
-                        class="w-full px-4 py-3.5 rounded-xl bg-transparent text-left flex items-center justify-between focus:outline-none cursor-pointer">
-                        <span id="provinceLabel" class="text-[15px] text-slate-400 truncate">----- ກະລຸນາເລືອກແຂວງ -----</span>
-                        <i class="fa-solid fa-chevron-down text-sm text-slate-500 ml-2"></i>
+                <!-- ທີ່ຢູ່ປັດຈຸບັນ -->
+                <div class="space-y-4 sm:space-y-5">
+                    <div class="flex items-center gap-3">
+                        <div class="w-9 h-9 rounded-lg bg-rose-100 text-rose-600 flex items-center justify-center">
+                            <i class="fa-solid fa-location-dot text-lg"></i>
+                        </div>
+                        <h2 class="text-[17px] font-bold text-indigo-950">ທີ່ຢູ່ປັດຈຸບັນ</h2>
+                    </div>
+
+                    <!-- ແຂວງ (Dropdown ສູງສຸດ 5 ລາຍການ + ລູກເລື່ອນ) -->
+                    <div id="box-province" class="relative rounded-xl border border-slate-300 bg-white transition-all duration-200">
+                        <label for="provinceBtn" id="label-province"
+                            class="pointer-events-none absolute left-4 -top-2.5 text-[13px] font-medium text-blue-600 bg-white px-1.5 transition-all duration-200 z-10">
+                            ແຂວງ
+                        </label>
+                        <input type="hidden" id="province" name="province">
+                        <button type="button" id="provinceBtn"
+                            class="w-full px-4 py-3.5 rounded-xl bg-transparent text-left flex items-center justify-between focus:outline-none cursor-pointer">
+                            <span id="provinceLabel" class="text-[15px] text-slate-400 truncate">----- ກະລຸນາເລືອກແຂວງ -----</span>
+                            <i class="fa-solid fa-chevron-down text-sm text-slate-500 ml-2"></i>
+                        </button>
+                        <ul id="provinceMenu"
+                            class="hidden absolute z-30 mt-1 w-full bg-white border border-slate-200 rounded-xl shadow-lg max-h-[200px] overflow-y-auto divide-y divide-slate-100">
+                        </ul>
+                    </div>
+
+                    <!-- ເມືອງ (Dropdown ສູງສຸດ 5 ລາຍການ + ລູກເລື່ອນ) -->
+                    <div id="box-district" class="relative rounded-xl border border-slate-300 bg-slate-50 transition-all duration-200">
+                        <label for="districtBtn" id="label-district"
+                            class="pointer-events-none absolute left-4 -top-2.5 text-[13px] font-medium text-blue-600 bg-white px-1.5 transition-all duration-200 z-10">
+                            ເມືອງ
+                        </label>
+                        <input type="hidden" id="district" name="district">
+                        <button type="button" id="districtBtn" disabled
+                            class="w-full px-4 py-3.5 rounded-xl bg-transparent text-left flex items-center justify-between focus:outline-none disabled:opacity-60 disabled:cursor-not-allowed cursor-pointer">
+                            <span id="districtLabel" class="text-[15px] text-slate-400 truncate">----- ກະລຸນາເລືອກເມືອງ -----</span>
+                            <i class="fa-solid fa-chevron-down text-sm text-slate-500 ml-2"></i>
+                        </button>
+                        <ul id="districtMenu"
+                            class="hidden absolute z-30 mt-1 w-full bg-white border border-slate-200 rounded-xl shadow-lg max-h-[200px] overflow-y-auto divide-y divide-slate-100">
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- ຊ່ອງທາງການຕິດຕໍ່ -->
+                <div class="space-y-4 sm:space-y-5">
+                    <div class="flex items-center gap-3">
+                        <div class="w-9 h-9 rounded-lg bg-emerald-100 text-emerald-600 flex items-center justify-center">
+                            <i class="fa-solid fa-comments text-lg"></i>
+                        </div>
+                        <h2 class="text-[17px] font-bold text-indigo-950">ຊ່ອງທາງການຕິດຕໍ່</h2>
+                    </div>
+
+                    <!-- ເບີ WhatsApp -->
+                    <div id="box-phone" class="relative rounded-xl border border-slate-300 bg-white transition-all duration-200">
+                        <label for="phone" id="label-phone"
+                            class="pointer-events-none absolute left-11 top-1/2 -translate-y-1/2 text-[15px] text-slate-400 bg-white px-1.5 transition-all duration-200">
+                            ເບີ WhatsApp
+                        </label>
+                        <span class="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-4 text-emerald-500">
+                            <i class="fa-brands fa-whatsapp text-lg"></i>
+                        </span>
+                        <input type="tel" id="phone" name="phone"
+                            class="w-full pl-11 pr-4 py-3.5 rounded-xl bg-transparent text-slate-800 text-[15px] placeholder:text-slate-400 focus:outline-none">
+                    </div>
+
+                    <!-- ຊື່ Facebook -->
+                    <div id="box-facebook" class="relative rounded-xl border border-slate-300 bg-white transition-all duration-200">
+                        <label for="facebook" id="label-facebook"
+                            class="pointer-events-none absolute left-11 top-1/2 -translate-y-1/2 text-[15px] text-slate-400 bg-white px-1.5 transition-all duration-200">
+                            ຊື່ Facebook
+                        </label>
+                        <span class="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-4 text-blue-600">
+                            <i class="fa-brands fa-facebook text-lg"></i>
+                        </span>
+                        <input type="text" id="facebook" name="facebook"
+                            class="w-full pl-11 pr-4 py-3.5 rounded-xl bg-transparent text-slate-800 text-[15px] placeholder:text-slate-400 focus:outline-none">
+                    </div>
+                </div>
+
+                <!-- ປຸ່ມຕໍ່ໄປ (ໄປໜ້າ 2) -->
+                <div class="pt-2">
+                    <button type="button" id="nextStepBtn"
+                        class="w-full bg-blue-600 hover:bg-blue-700 active:bg-blue-800 text-white font-semibold text-base py-3.5 px-6 rounded-xl shadow-md hover:shadow-lg transition duration-200 flex items-center justify-center gap-2 cursor-pointer">
+                        <span>ຕໍ່ໄປ</span>
+                        <i class="fa-solid fa-arrow-right"></i>
                     </button>
-                    <ul id="provinceMenu"
-                        class="hidden absolute z-30 mt-1 w-full bg-white border border-slate-200 rounded-xl shadow-lg max-h-[200px] overflow-y-auto divide-y divide-slate-100">
-                    </ul>
-                </div>
-
-                <!-- ເມືອງ (Dropdown ສູງສຸດ 5 ລາຍການ + ລູກເລື່ອນ) -->
-                <div id="box-district" class="relative rounded-xl border border-slate-300 bg-slate-50 transition-all duration-200">
-                    <label for="districtBtn" id="label-district"
-                        class="pointer-events-none absolute left-4 -top-2.5 text-[13px] font-medium text-blue-600 bg-white px-1.5 transition-all duration-200 z-10">
-                        ເມືອງ
-                    </label>
-                    <input type="hidden" id="district" name="district" required>
-                    <button type="button" id="districtBtn" disabled
-                        class="w-full px-4 py-3.5 rounded-xl bg-transparent text-left flex items-center justify-between focus:outline-none disabled:opacity-60 disabled:cursor-not-allowed cursor-pointer">
-                        <span id="districtLabel" class="text-[15px] text-slate-400 truncate">----- ກະລຸນາເລືອກເມືອງ -----</span>
-                        <i class="fa-solid fa-chevron-down text-sm text-slate-500 ml-2"></i>
-                    </button>
-                    <ul id="districtMenu"
-                        class="hidden absolute z-30 mt-1 w-full bg-white border border-slate-200 rounded-xl shadow-lg max-h-[200px] overflow-y-auto divide-y divide-slate-100">
-                    </ul>
                 </div>
             </div>
 
-            <!-- ຊ່ອງທາງການຕິດຕໍ່ -->
-            <div class="space-y-4 sm:space-y-5">
+            <!-- ================= ໜ້າທີ 2: ເລືອກຄອສຮຽນ ================= -->
+            <div id="step2" class="hidden space-y-5">
                 <div class="flex items-center gap-3">
-                    <div class="w-9 h-9 rounded-lg bg-emerald-100 text-emerald-600 flex items-center justify-center">
-                        <i class="fa-solid fa-comments text-lg"></i>
+                    <div class="w-9 h-9 rounded-lg bg-amber-100 text-amber-600 flex items-center justify-center">
+                        <i class="fa-solid fa-atom text-lg"></i>
                     </div>
-                    <h2 class="text-[15px] font-bold text-indigo-950">ຊ່ອງທາງການຕິດຕໍ່</h2>
+                    <h2 class="text-[17px] font-bold text-indigo-950">ເລືອກຄອສຮຽນ</h2>
                 </div>
 
-                <!-- ເບີ WhatsApp -->
-                <div id="box-phone" class="relative rounded-xl border border-slate-300 bg-white transition-all duration-200">
-                    <label for="phone" id="label-phone"
-                        class="pointer-events-none absolute left-11 top-1/2 -translate-y-1/2 text-[15px] text-slate-400 bg-white px-1.5 transition-all duration-200">
-                        ເບີ WhatsApp
-                    </label>
-                    <span class="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-4 text-emerald-500">
-                        <i class="fa-brands fa-whatsapp text-lg"></i>
-                    </span>
-                    <input type="tel" id="phone" name="phone" required
-                        class="w-full pl-11 pr-4 py-3.5 rounded-xl bg-transparent text-slate-800 text-[15px] placeholder:text-slate-400 focus:outline-none">
+                <input type="hidden" id="course" name="course">
+
+                <div id="courseList" class="space-y-4">
+                    <!-- ກາດຄອສຈະຖືກສ້າງດ້ວຍ JS ດ້ານລຸ່ມ -->
                 </div>
 
-                <!-- ຊື່ Facebook -->
-                <div id="box-facebook" class="relative rounded-xl border border-slate-300 bg-white transition-all duration-200">
-                    <label for="facebook" id="label-facebook"
-                        class="pointer-events-none absolute left-11 top-1/2 -translate-y-1/2 text-[15px] text-slate-400 bg-white px-1.5 transition-all duration-200">
-                        ຊື່ Facebook
-                    </label>
-                    <span class="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-4 text-blue-600">
-                        <i class="fa-brands fa-facebook text-lg"></i>
-                    </span>
-                    <input type="text" id="facebook" name="facebook"
-                        class="w-full pl-11 pr-4 py-3.5 rounded-xl bg-transparent text-slate-800 text-[15px] placeholder:text-slate-400 focus:outline-none">
-                </div>
-            </div>
+                <!-- ປຸ່ມກັບຄືນ ແລະ ປຸ່ມສົ່ງຂໍ້ມູນ -->
+                <div class="pt-2 flex items-center gap-3">
+                    <button type="button" id="prevStepBtn"
+                        class="w-1/3 bg-slate-200 hover:bg-slate-300 active:bg-slate-400 text-slate-800 font-semibold text-base py-3.5 px-4 rounded-xl transition duration-200 flex items-center justify-center gap-2 cursor-pointer">
+                        <i class="fa-solid fa-arrow-left"></i>
+                        <span>ກັບຄືນ</span>
+                    </button>
 
-            <!-- ປຸ່ມສົ່ງຂໍ້ມູນ -->
-            <div class="pt-2">
-                <button type="submit" 
-                    class="w-full bg-blue-600 hover:bg-blue-700 active:bg-blue-800 text-white font-semibold text-base py-3.5 px-6 rounded-xl shadow-md hover:shadow-lg transition duration-200 flex items-center justify-center gap-2 cursor-pointer">
-                    <i class="fa-solid fa-paper-plane"></i>
-                    <span>ສົ່ງຂໍ້ມູນລົງທະບຽນ</span>
-                </button>
+                    <button type="submit"
+                        class="w-2/3 bg-blue-600 hover:bg-blue-700 active:bg-blue-800 text-white font-semibold text-base py-3.5 px-6 rounded-xl shadow-md hover:shadow-lg transition duration-200 flex items-center justify-center gap-2 cursor-pointer">
+                        <i class="fa-solid fa-paper-plane"></i>
+                        <span>ສົ່ງຂໍ້ມູນລົງທະບຽນ</span>
+                    </button>
+                </div>
             </div>
 
         </form>
@@ -324,15 +359,190 @@
             closeAllMenus();
         });
 
-        document.getElementById("registrationForm").addEventListener("submit", function (e) {
+        // ================= ຂໍ້ມູນຄອສຮຽນ (ໜ້າທີ 2 - Gradient ພໍດີງາມ) =================
+        const courseData = [
+            {
+                title: "ຫ້ອງຮຽນ Online ຟີຊິກສາດ ມ.4",
+                price: "599,000 ກີບ / ເທີມ",
+                days: "ມື້ຮຽນ: ວັນຈັນ-ພຸດ-ສຸກ",
+                time: "ເວລາ: 19:00 - 20:00 ໂມງ",
+                term: "ສົກຮຽນ: 2026-2027",
+                icon: "fa-atom",
+                gradient: "from-indigo-500 via-blue-500 to-sky-500",
+                shadow: "shadow-blue-500/20"
+            },
+            {
+                title: "ຫ້ອງຮຽນ Online ຟີຊິກສາດ ມ.5+6",
+                price: "599,000 ກີບ / ເທີມ",
+                days: "ມື້ຮຽນ: ວັນອັງຄານ-ພະຫັດ-ເສົາ",
+                time: "ເວລາ: 19:00 - 20:00 ໂມງ",
+                term: "ສົກຮຽນ: 2026-2027",
+                icon: "fa-bolt",
+                gradient: "from-teal-500 via-emerald-500 to-green-500",
+                shadow: "shadow-emerald-500/20"
+            },
+            {
+                title: "ຫ້ອງຮຽນ Online ຟີຊິກສາດ ມ.7-ປົກກະຕິ",
+                price: "599,000 ກີບ / ເທີມ",
+                days: "ມື້ຮຽນ: ວັນຈັນ-ພຸດ-ສຸກ",
+                time: "ເວລາ: 20:15 - 21:15 ໂມງ",
+                term: "ສົກຮຽນ: 2026-2027",
+                icon: "fa-book-open",
+                gradient: "from-violet-500 via-purple-500 to-fuchsia-500",
+                shadow: "shadow-purple-500/20"
+            },
+            {
+                title: "ຫ້ອງຮຽນ Online ຟີຊິກສາດ ມ.7-VIP",
+                price: "899,000 ກີບ / ເທີມ",
+                days: "ມື້ຮຽນ: ວັນຈັນ-ເສົາ",
+                time: "ເວລາ: 20:15 - 21:30 ໂມງ",
+                term: "ສົກຮຽນ: 2026-2027",
+                icon: "fa-crown",
+                gradient: "from-amber-500 via-orange-500 to-rose-400",
+                shadow: "shadow-amber-500/20"
+            },
+            {
+                title: "ຫ້ອງຮຽນ Online ໜຶ່ງຕໍ່ໜຶ່ງ",
+                price: "ຕາມຕົກລົງ / ຊົ່ວໂມງ",
+                days: "ມື້ຮຽນ: ເລືອກມື້ໄດ້ຕາມສະດວກ",
+                time: "ເວລາ: ກຳນົດເວລາຮ່ວມກັນ",
+                term: "ສົກຮຽນ: 2026-2027",
+                icon: "fa-chalkboard-user",
+                gradient: "from-rose-500 via-pink-500 to-purple-500",
+                shadow: "shadow-rose-500/20"
+            }
+        ];
+
+        const courseListEl = document.getElementById("courseList");
+        const courseInput = document.getElementById("course");
+
+        const defaultBtnClass =
+            "select-course-btn shrink-0 px-4 py-2 rounded-xl text-sm font-bold bg-white text-slate-900 hover:bg-blue-50 shadow-sm active:scale-95 transition-all duration-150 cursor-pointer flex items-center gap-1.5";
+        const activeBtnClass =
+            "select-course-btn shrink-0 px-4 py-2 rounded-xl text-sm font-bold bg-emerald-500 text-white ring-2 ring-white shadow-md active:scale-95 transition-all duration-150 cursor-pointer flex items-center gap-1.5";
+
+        courseData.forEach((item, index) => {
+            const card = document.createElement("div");
+            card.dataset.index = index;
+            card.className = `course-item relative rounded-2xl bg-gradient-to-r ${item.gradient} p-4 sm:p-5 text-white shadow-md ${item.shadow} border-2 border-transparent transition-all duration-200`;
+
+            card.innerHTML = `
+                <div class="flex items-start justify-between gap-3">
+                    <div class="min-w-0">
+                        <h3 class="text-[16px] sm:text-[17px] font-bold text-white leading-snug">${item.title}</h3>
+                        <p class="text-[16px] sm:text-[17px] font-bold text-white/95 mt-1.5">${item.price}</p>
+                    </div>
+                    <div class="w-12 h-12 shrink-0 rounded-2xl bg-white/20 backdrop-blur-xs flex items-center justify-center text-white text-xl shadow-inner">
+                        <i class="fa-solid ${item.icon}"></i>
+                    </div>
+                </div>
+
+                <div class="mt-2.5 space-y-1 text-[13px] sm:text-[14px] text-white/90">
+                    <div class="flex items-center gap-2">
+                        <i class="fa-regular fa-calendar text-white/80 w-4 text-center"></i>
+                        <span>${item.days}</span>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <i class="fa-regular fa-clock text-white/80 w-4 text-center"></i>
+                        <span>${item.time}</span>
+                    </div>
+                </div>
+
+                <div class="mt-4 flex items-center justify-between gap-3">
+                    <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-white/20 text-white text-xs font-semibold">
+                        <i class="fa-solid fa-graduation-cap"></i>
+                        <span>${item.term}</span>
+                    </span>
+
+                    <button type="button" data-course="${item.title}" class="${defaultBtnClass}">
+                        <span class="btn-text">ເລືອກຄອສນີ້</span>
+                    </button>
+                </div>
+            `;
+
+            const selectBtn = card.querySelector(".select-course-btn");
+            selectBtn.addEventListener("click", () => {
+                courseInput.value = item.title;
+
+                document.querySelectorAll(".course-item").forEach((c) => {
+                    c.classList.remove("border-white", "ring-4", "ring-white/40", "scale-[1.01]");
+                    c.classList.add("border-transparent");
+
+                    const otherBtn = c.querySelector(".select-course-btn");
+                    const otherText = c.querySelector(".btn-text");
+                    otherBtn.className = defaultBtnClass;
+                    otherText.textContent = "ເລືອກຄອສນີ້";
+                });
+
+                card.classList.remove("border-transparent");
+                card.classList.add("border-white", "ring-4", "ring-white/40", "scale-[1.01]");
+
+                selectBtn.className = activeBtnClass;
+                selectBtn.querySelector(".btn-text").innerHTML = `<i class="fa-solid fa-check"></i><span>ເລືອກແລ້ວ</span>`;
+            });
+
+            courseListEl.appendChild(card);
+        });
+
+        // ================= ສະຫຼັບໜ້າທີ 1 <-> ໜ້າທີ 2 =================
+        const step1El = document.getElementById("step1");
+        const step2El = document.getElementById("step2");
+        const nextStepBtn = document.getElementById("nextStepBtn");
+        const prevStepBtn = document.getElementById("prevStepBtn");
+
+        function goToStep(stepNumber) {
+            closeAllMenus();
+            if (stepNumber === 2) {
+                step1El.classList.add("hidden");
+                step2El.classList.remove("hidden");
+            } else {
+                step2El.classList.add("hidden");
+                step1El.classList.remove("hidden");
+            }
+            window.scrollTo({ top: 0, behavior: "smooth" });
+        }
+
+        nextStepBtn.addEventListener("click", () => {
+            const fullnameVal = document.getElementById("fullname").value.trim();
+            const schoolVal = document.getElementById("school").value.trim();
+            const phoneVal = document.getElementById("phone").value.trim();
+
+            if (!fullnameVal) {
+                alert("ກະລຸນາປ້ອນຊື່ ແລະ ນາມສະກຸນ");
+                document.getElementById("fullname").focus();
+                return;
+            }
+            if (!schoolVal) {
+                alert("ກະລຸນາປ້ອນໂຮງຮຽນ");
+                document.getElementById("school").focus();
+                return;
+            }
             if (!provinceInput.value) {
-                e.preventDefault();
                 alert("ກະລຸນາເລືອກແຂວງ");
                 return;
             }
             if (!districtInput.value) {
-                e.preventDefault();
                 alert("ກະລຸນາເລືອກເມືອງ");
+                return;
+            }
+            if (!phoneVal) {
+                alert("ກະລຸນາປ້ອນເບີ WhatsApp");
+                document.getElementById("phone").focus();
+                return;
+            }
+
+            goToStep(2);
+        });
+
+        prevStepBtn.addEventListener("click", () => {
+            goToStep(1);
+        });
+
+        // ກວດສອບກ່ອນສົ່ງຟອມ
+        document.getElementById("registrationForm").addEventListener("submit", function (e) {
+            if (!courseInput.value) {
+                e.preventDefault();
+                alert("ກະລຸນາກົດເລືອກຄອສຮຽນກ່ອນສົ່ງຂໍ້ມູນ");
                 return;
             }
         });
