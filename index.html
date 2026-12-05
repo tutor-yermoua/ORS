@@ -181,7 +181,7 @@
                 <input type="hidden" id="course" name="course">
 
                 <!-- ວາງລຽງຕາມລວງນອນ + ເລື່ອນຊ້າຍ-ຂວາ + ເຊື່ອງລູກເລື່ອນ -->
-                <div id="courseList" class="no-scrollbar flex items-stretch gap-3.5 overflow-x-auto py-1 snap-x snap-mandatory">
+                <div id="courseList" class="no-scrollbar flex items-stretch gap-3 overflow-x-auto py-1 snap-x snap-mandatory">
                     <!-- ກາດຄອສຈະຖືກສ້າງດ້ວຍ JS ດ້ານລຸ່ມ -->
                 </div>
 
@@ -368,7 +368,7 @@
             closeAllMenus();
         });
 
-        // ================= ຂໍ້ມູນຄອສຮຽນ (ໜ້າທີ 2 - ສີກ່ອງຈາງ/ນຸ້ມລົງ) =================
+        // ================= ຂໍ້ມູນຄອສຮຽນ (ໜ້າທີ 2 - ກວ້າງເຕັມພື້ນທີ່ຟອມ) =================
         const courseData = [
             {
                 title: "ຫ້ອງຮຽນ Online ຟີຊິກສາດ ມ.4",
@@ -421,14 +421,14 @@
         const courseInput = document.getElementById("course");
 
         const defaultBtnClass =
-            "select-course-btn shrink-0 whitespace-nowrap px-3.5 py-2 rounded-xl text-[13px] sm:text-sm font-bold bg-white text-slate-900 hover:bg-blue-50 shadow-sm active:scale-95 transition-all duration-150 cursor-pointer flex items-center gap-1.5";
+            "select-course-btn shrink-0 whitespace-nowrap px-4 py-2 rounded-xl text-[13px] sm:text-sm font-bold bg-white text-slate-900 hover:bg-blue-50 shadow-sm active:scale-95 transition-all duration-150 cursor-pointer flex items-center gap-1.5";
         const activeBtnClass =
-            "select-course-btn shrink-0 whitespace-nowrap px-3.5 py-2 rounded-xl text-[13px] sm:text-sm font-bold bg-emerald-500 text-white ring-2 ring-white shadow-md active:scale-95 transition-all duration-150 cursor-pointer flex items-center gap-1.5";
+            "select-course-btn shrink-0 whitespace-nowrap px-4 py-2 rounded-xl text-[13px] sm:text-sm font-bold bg-emerald-500 text-white ring-2 ring-white shadow-md active:scale-95 transition-all duration-150 cursor-pointer flex items-center gap-1.5";
 
         courseData.forEach((item, index) => {
             const card = document.createElement("div");
             card.dataset.index = index;
-            card.className = `course-item w-[96%] sm:w-[360px] shrink-0 snap-center rounded-2xl bg-gradient-to-r ${item.gradient} p-4 sm:p-5 text-white shadow-md ${item.shadow} border-2 border-transparent flex flex-col justify-between transition-all duration-200`;
+            card.className = `course-item w-full sm:w-[440px] shrink-0 snap-start rounded-2xl bg-gradient-to-r ${item.gradient} p-4 sm:p-5 text-white shadow-md ${item.shadow} border-2 border-transparent flex flex-col justify-between transition-all duration-200`;
 
             card.innerHTML = `
                 <div>
