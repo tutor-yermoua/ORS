@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="lo">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ແບບຟອມລົງທະບຽນຮຽນອອນໄລນ໌</title>
+    <!-- ນຳເຂົ້າ Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- ນຳເຂົ້າ Font Awesome ສຳລັບ Icon -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- ນຳເຂົ້າຟອນພາສາລາວ Noto Sans Lao -->
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Lao:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        body {
+            font-family: 'Noto Sans Lao', sans-serif;
+        }
+    </style>
+</head>
+<body class="bg-slate-100 min-h-screen py-10 px-4 flex items-center justify-center">
+
+    <div class="max-w-xl w-full bg-white rounded-2xl shadow-lg overflow-hidden border border-slate-200">
+        <!-- ສ່ວນຫົວຂອງຟອມ + ໂລໂກ້ -->
+        <div class="bg-gradient-to-b from-blue-600 to-blue-700 px-8 py-7 text-white text-center">
+            <div class="w-36 h-36 mx-auto mb-4 rounded-full bg-white border-4 border-white shadow-[0_14px_28px_rgba(255,255,255,0.45)] flex items-center justify-center overflow-hidden">
+                <img src="image/Logo.jpg" alt="ໂລໂກ້" class="w-full h-full object-cover rounded-full">
+            </div>
+            <h1 class="text-2xl font-bold tracking-wide">ແບບຟອມລົງທະບຽນຮຽນອອນໄລນ໌</h1>
+            <p class="text-blue-100 text-sm mt-1.5 font-medium">ຕິວເຕີ້ເຢີມົວ • ສອນເພີ່ມກຽມນັກຮຽນເກັ່ງ</p>
+        </div>
+
+        <!-- ຕົວຟອມ -->
+        <form id="registrationForm" class="p-8 space-y-7">
+            
+            <!-- ຂໍ້ມູນສ່ວນຕົວ -->
+            <div class="space-y-5">
+                <div class="flex items-center gap-3">
+                    <div class="w-9 h-9 rounded-lg bg-blue-100 text-blue-600 flex items-center justify-center">
+                        <i class="fa-solid fa-user text-lg"></i>
+                    </div>
+                    <h2 class="text-lg font-bold text-indigo-950">ຂໍ້ມູນສ່ວນຕົວ</h2>
+                </div>
+
+                <!-- ຊື່ ແລະ ນາມສະກຸນ -->
+                <div id="box-fullname" class="relative rounded-xl border border-slate-300 bg-white transition-all duration-200">
+                    <label for="fullname" id="label-fullname"
+                        class="pointer-events-none absolute left-11 top-1/2 -translate-y-1/2 text-sm text-slate-400 bg-white px-1.5 transition-all duration-200">
+                        ຊື່ ແລະ ນາມສະກຸນ
+                    </label>
+                    <span class="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-4 text-slate-400">
+                        <i class="fa-solid fa-user text-base"></i>
+                    </span>
+                    <input type="text" id="fullname" name="fullname" required
+                        class="w-full pl-11 pr-4 py-3.5 rounded-xl bg-transparent text-slate-800 text-sm placeholder:text-slate-400 focus:outline-none">
+                </div>
+
+                <!-- ໂຮງຮຽນ -->
+                <div id="box-school" class="relative rounded-xl border border-slate-300 bg-white transition-all duration-200">
+                    <label for="school" id="label-school"
+                        class="pointer-events-none absolute left-11 top-1/2 -translate-y-1/2 text-sm text-slate-400 bg-white px-1.5 transition-all duration-200">
+                        ໂຮງຮຽນ
+                    </label>
+                    <span class="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-4 text-slate-400">
+                        <i class="fa-solid fa-school text-base"></i>
+                    </span>
+                    <input type="text" id="school" name="school" required
+                        class="w-full pl-11 pr-4 py-3.5 rounded-xl bg-transparent text-slate-800 text-sm placeholder:text-slate-400 focus:outline-none">
+                </div>
+            </div>
+
+            <!-- ທີ່ຢູ່ປັດຈຸບັນ -->
+            <div class="space-y-5">
+                <div class="flex items-center gap-3">
+                    <div class="w-9 h-9 rounded-lg bg-rose-100 text-rose-600 flex items-center justify-center">
+                        <i class="fa-solid fa-location-dot text-lg"></i>
+                    </div>
+                    <h2 class="text-lg font-bold text-indigo-950">ທີ່ຢູ່ປັດຈຸບັນ</h2>
+                </div>
+
+                <!-- ແຂວງ (Dropdown ສູງສຸດ 5 ລາຍການ + ລູກເລື່ອນ) -->
+                <div id="box-province" class="relative rounded-xl border border-slate-300 bg-white transition-all duration-200">
+                    <label for="provinceBtn" id="label-province"
+                        class="pointer-events-none absolute left-4 -top-2.5 text-xs font-medium text-blue-600 bg-white px-1.5 transition-all duration-200 z-10">
+                        ແຂວງ
+                    </label>
+                    <input type="hidden" id="province" name="province" required>
+                    <button type="button" id="provinceBtn"
+                        class="w-full px-4 py-3.5 rounded-xl bg-transparent text-left flex items-center justify-between focus:outline-none cursor-pointer">
+                        <span id="provinceLabel" class="text-sm text-slate-400 truncate">----- ກະລຸນາເລືອກແຂວງ -----</span>
+                        <i class="fa-solid fa-chevron-down text-sm text-slate-500 ml-2"></i>
+                    </button>
+                    <ul id="provinceMenu"
+                        class="hidden absolute z-30 mt-1 w-full bg-white border border-slate-200 rounded-xl shadow-lg max-h-[200px] overflow-y-auto divide-y divide-slate-100">
+                    </ul>
+                </div>
+
+                <!-- ເມືອງ (Dropdown ສູງສຸດ 5 ລາຍການ + ລູກເລື່ອນ) -->
+                <div id="box-district" class="relative rounded-xl border border-slate-300 bg-slate-50 transition-all duration-200">
+                    <label for="districtBtn" id="label-district"
+                        class="pointer-events-none absolute left-4 -top-2.5 text-xs font-medium text-blue-600 bg-white px-1.5 transition-all duration-200 z-10">
+                        ເມືອງ
+                    </label>
+                    <input type="hidden" id="district" name="district" required>
+                    <button type="button" id="districtBtn" disabled
+                        class="w-full px-4 py-3.5 rounded-xl bg-transparent text-left flex items-center justify-between focus:outline-none disabled:opacity-60 disabled:cursor-not-allowed cursor-pointer">
+                        <span id="districtLabel" class="text-sm text-slate-400 truncate">----- ກະລຸນາເລືອກເມືອງ -----</span>
+                        <i class="fa-solid fa-chevron-down text-sm text-slate-500 ml-2"></i>
+                    </button>
+                    <ul id="districtMenu"
+                        class="hidden absolute z-30 mt-1 w-full bg-white border border-slate-200 rounded-xl shadow-lg max-h-[200px] overflow-y-auto divide-y divide-slate-100">
+                    </ul>
+                </div>
+            </div>
+
+            <!-- ຊ່ອງທາງການຕິດຕໍ່ -->
+            <div class="space-y-5">
+                <div class="flex items-center gap-3">
+                    <div class="w-9 h-9 rounded-lg bg-emerald-100 text-emerald-600 flex items-center justify-center">
+                        <i class="fa-solid fa-comments text-lg"></i>
+                    </div>
+                    <h2 class="text-lg font-bold text-indigo-950">ຊ່ອງທາງການຕິດຕໍ່</h2>
+                </div>
+
+                <!-- ເບີ WhatsApp -->
+                <div id="box-phone" class="relative rounded-xl border border-slate-300 bg-white transition-all duration-200">
+                    <label for="phone" id="label-phone"
+                        class="pointer-events-none absolute left-11 top-1/2 -translate-y-1/2 text-sm text-slate-400 bg-white px-1.5 transition-all duration-200">
+                        ເບີ WhatsApp
+                    </label>
+                    <span class="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-4 text-emerald-500">
+                        <i class="fa-brands fa-whatsapp text-lg"></i>
+                    </span>
+                    <input type="tel" id="phone" name="phone" required
+                        class="w-full pl-11 pr-4 py-3.5 rounded-xl bg-transparent text-slate-800 text-sm placeholder:text-slate-400 focus:outline-none">
+                </div>
+
+                <!-- ຊື່ Facebook -->
+                <div id="box-facebook" class="relative rounded-xl border border-slate-300 bg-white transition-all duration-200">
+                    <label for="facebook" id="label-facebook"
+                        class="pointer-events-none absolute left-11 top-1/2 -translate-y-1/2 text-sm text-slate-400 bg-white px-1.5 transition-all duration-200">
+                        ຊື່ Facebook
+                    </label>
+                    <span class="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-4 text-blue-600">
+                        <i class="fa-brands fa-facebook text-lg"></i>
+                    </span>
+                    <input type="text" id="facebook" name="facebook"
+                        class="w-full pl-11 pr-4 py-3.5 rounded-xl bg-transparent text-slate-800 text-sm placeholder:text-slate-400 focus:outline-none">
+                </div>
+            </div>
+
+            <!-- ປຸ່ມສົ່ງຂໍ້ມູນ -->
+            <div class="pt-2">
+                <button type="submit" 
+                    class="w-full bg-blue-600 hover:bg-blue-700 active:bg-blue-800 text-white font-semibold py-3.5 px-6 rounded-xl shadow-md hover:shadow-lg transition duration-200 flex items-center justify-center gap-2 cursor-pointer">
+                    <i class="fa-solid fa-paper-plane"></i>
+                    <span>ສົ່ງຂໍ້ມູນລົງທະບຽນ</span>
+                </button>
+            </div>
+
+        </form>
+    </div>
+
+    <script>
+        // ກຳນົດຂໍ້ຄວາມດ້ານໃນ (placeholder) ຕອນກົດເຂົ້າໄປ / ຕອນຂໍ້ຄວາມເລື່ອນຂຶ້ນຂອບຂອງແຕ່ລະຊ່ອງ
+        const floatingConfigs = [
+            { id: "fullname", activePlaceholder: "ປ້ອນຊື່ ແລະ ນາມສະກຸນ" },
+            { id: "school", activePlaceholder: "ປ້ອນໂຮງຮຽນ" },
+            { id: "phone", activePlaceholder: "ປ້ອນເບີ WhatsApp" },
+            { id: "facebook", activePlaceholder: "ປ້ອນຊື່ Facebook" }
+        ];
+
+        floatingConfigs.forEach(({ id, activePlaceholder }) => {
+            const input = document.getElementById(id);
+            const label = document.getElementById(`label-${id}`);
+            const box = document.getElementById(`box-${id}`);
+
+            function syncFloatingState(isFocused) {
+                const hasValue = input.value.trim().length > 0;
+                const active = isFocused || hasValue;
+
+                if (active) {
+                    label.classList.remove("left-11", "top-1/2", "-translate-y-1/2", "text-sm", "text-slate-400");
+                    label.classList.add("left-4", "-top-2.5", "text-xs", "font-medium");
+                    input.placeholder = activePlaceholder;
+                } else {
+                    label.classList.remove("left-4", "-top-2.5", "text-xs", "font-medium", "text-blue-600", "text-slate-600");
+                    label.classList.add("left-11", "top-1/2", "-translate-y-1/2", "text-sm", "text-slate-400");
+                    input.placeholder = "";
+                }
+
+                if (isFocused) {
+                    box.classList.remove("border-slate-300");
+                    box.classList.add("border-blue-500", "ring-2", "ring-blue-500/20");
+                    label.classList.remove("text-slate-600");
+                    label.classList.add("text-blue-600");
+                } else {
+                    box.classList.remove("border-blue-500", "ring-2", "ring-blue-500/20");
+                    box.classList.add("border-slate-300");
+                    if (hasValue) {
+                        label.classList.remove("text-blue-600");
+                        label.classList.add("text-slate-600");
+                    }
+                }
+            }
+
+            input.addEventListener("focus", () => syncFloatingState(true));
+            input.addEventListener("blur", () => syncFloatingState(false));
+            input.addEventListener("input", () => syncFloatingState(document.activeElement === input));
+
+            syncFloatingState(false);
+        });
+
+        // ຂໍ້ມູນແຂວງ ແລະ ເມືອງ
+        const locationData = {
+            "ນະຄອນຫຼວງວຽງຈັນ": [
+                "ຈັນທະບູລີ", "ສີໂຄດຕະບອງ", "ໄຊເສດຖາ", "ສີສັດຕະນາກ",
+                "ນາຊາຍທອງ", "ໄຊທານີ", "ຫາດຊາຍຟອງ", "ສັງທອງ", "ປາກງື່ມ"
+            ],
+            "ຊຽງຂວາງ": [
+                "ແປກ", "ຄຳ", "ໜອງແຮດ", "ຄູນ", "ໝອກ", "ພູກູດ", "ຜາໄຊ"
+            ],
+            "ຫຼວງພະບາງ": [
+                "ຫຼວງພະບາງ", "ຊຽງເງິນ", "ນານ", "ປາກອູ", "ນ້ຳບາກ", "ງອຍ",
+                "ປາກແຊງ", "ໂພນໄຊ", "ຈອມເພັດ", "ວຽງຄຳ", "ພູຄູນ", "ໂພນທອງ"
+            ],
+            "ວຽງຈັນ": [
+                "ໂພນໂຮງ", "ທຸລະຄົມ", "ແກ້ວອຸດົມ", "ກາສີ", "ວັງວຽງ", "ເຟືອງ",
+                "ຊະນະຄາມ", "ແມດ", "ວຽງຄຳ", "ຫີນເຫີບ", "ໝື່ນ"
+            ],
+            "ຈຳປາສັກ": [
+                "ປາກເຊ", "ຊະນະສົມບູນ", "ບາຈຽງຈະເລີນສຸກ", "ປາກຊ່ອງ", "ປະທຸມພອນ",
+                "ໂພນທອງ", "ຈຳປາສັກ", "ສຸຂຸມາ", "ມຸນລະປະໂມກ", "ໂຂງ"
+            ],
+            "ສະຫວັນນະເຂດ": [
+                "ໄກສອນ ພົມວິຫານ", "ອຸທຸມພອນ", "ອາດສະພັງທອງ", "ອາດສະພອນ",
+                "ໄຊບູລີ", "ວິລະບູລີ", "ອາດທອງ", "ເຊໂປນ", "ນອງ", "ທ່າປາງທອງ",
+                "ສອງຄອນ", "ປາກຊ່ອງ", "ພີນ", "ນົກກະເພົາ", "ໄຊພູທອງ"
+            ]
+        };
+
+        const provinceInput = document.getElementById("province");
+        const provinceBtn = document.getElementById("provinceBtn");
+        const provinceLabel = document.getElementById("provinceLabel");
+        const provinceMenu = document.getElementById("provinceMenu");
+
+        const districtInput = document.getElementById("district");
+        const districtBtn = document.getElementById("districtBtn");
+        const districtLabel = document.getElementById("districtLabel");
+        const districtMenu = document.getElementById("districtMenu");
+        const districtBox = document.getElementById("box-district");
+
+        function closeAllMenus(exceptMenu = null) {
+            [provinceMenu, districtMenu].forEach(menu => {
+                if (menu !== exceptMenu) {
+                    menu.classList.add("hidden");
+                }
+            });
+        }
+
+        function renderOptions(menuEl, items, onSelect) {
+            menuEl.innerHTML = "";
+            items.forEach(item => {
+                const li = document.createElement("li");
+                li.className = "h-10 px-4 flex items-center text-sm text-slate-700 hover:bg-blue-50 hover:text-blue-700 cursor-pointer transition";
+                li.textContent = item;
+                li.addEventListener("click", () => {
+                    onSelect(item);
+                    menuEl.classList.add("hidden");
+                });
+                menuEl.appendChild(li);
+            });
+        }
+
+        // ໂຫຼດລາຍຊື່ແຂວງ (5 ລາຍການ x 40px = 200px max-h-[200px])
+        renderOptions(provinceMenu, Object.keys(locationData), (selectedProvince) => {
+            provinceInput.value = selectedProvince;
+            provinceLabel.textContent = selectedProvince;
+            provinceLabel.classList.remove("text-slate-400");
+            provinceLabel.classList.add("text-slate-800");
+
+            // ຣີເຊັດ ແລະ ໂຫຼດລາຍຊື່ເມືອງຕາມແຂວງ
+            districtInput.value = "";
+            districtLabel.textContent = "----- ກະລຸນາເລືອກເມືອງ -----";
+            districtLabel.classList.remove("text-slate-800");
+            districtLabel.classList.add("text-slate-400");
+
+            const districts = locationData[selectedProvince] || [];
+            if (districts.length > 0) {
+                districtBtn.disabled = false;
+                districtBox.classList.remove("bg-slate-50");
+                districtBox.classList.add("bg-white");
+                renderOptions(districtMenu, districts, (selectedDistrict) => {
+                    districtInput.value = selectedDistrict;
+                    districtLabel.textContent = selectedDistrict;
+                    districtLabel.classList.remove("text-slate-400");
+                    districtLabel.classList.add("text-slate-800");
+                });
+            } else {
+                districtBtn.disabled = true;
+                districtBox.classList.remove("bg-white");
+                districtBox.classList.add("bg-slate-50");
+                districtMenu.innerHTML = "";
+            }
+        });
+
+        provinceBtn.addEventListener("click", (e) => {
+            e.stopPropagation();
+            const isHidden = provinceMenu.classList.contains("hidden");
+            closeAllMenus(provinceMenu);
+            if (isHidden) provinceMenu.classList.remove("hidden");
+            else provinceMenu.classList.add("hidden");
+        });
+
+        districtBtn.addEventListener("click", (e) => {
+            if (districtBtn.disabled) return;
+            e.stopPropagation();
+            const isHidden = districtMenu.classList.contains("hidden");
+            closeAllMenus(districtMenu);
+            if (isHidden) districtMenu.classList.remove("hidden");
+            else districtMenu.classList.add("hidden");
+        });
+
+        document.addEventListener("click", () => {
+            closeAllMenus();
+        });
+
+        document.getElementById("registrationForm").addEventListener("submit", function (e) {
+            if (!provinceInput.value) {
+                e.preventDefault();
+                alert("ກະລຸນາເລືອກແຂວງ");
+                return;
+            }
+            if (!districtInput.value) {
+                e.preventDefault();
+                alert("ກະລຸນາເລືອກເມືອງ");
+                return;
+            }
+        });
+    </script>
+
+</body>
+</html>
