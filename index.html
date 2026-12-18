@@ -4,24 +4,34 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>ແບບຟອມລົງທະບຽນຮຽນອອນໄລນ໌</title>
-    <!-- ນຳເຂົ້າ Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
-    <!-- ນຳເຂົ້າ Font Awesome ສຳລັບ Icon -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <!-- ນຳເຂົ້າຟອນພາສາລາວ Noto Sans Lao -->
     <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Lao:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     
     <style>
         body {
             font-family: 'Noto Sans Lao', sans-serif;
         }
-        /* ເຊື່ອງ scrollbar ແນວນອນ ແຕ່ຍັງເລື່ອນໄດ້ປົກກະຕິ */
         .no-scrollbar::-webkit-scrollbar {
             display: none;
         }
         .no-scrollbar {
             -ms-overflow-style: none;
             scrollbar-width: none;
+        }
+        @keyframes arrowBounceRight {
+            0%, 100% { transform: translateX(0); }
+            50% { transform: translateX(5px); }
+        }
+        @keyframes arrowBounceLeft {
+            0%, 100% { transform: translateX(0); }
+            50% { transform: translateX(-5px); }
+        }
+        .arrow-idle-right i {
+            animation: arrowBounceRight 1.15s ease-in-out infinite;
+        }
+        .arrow-idle-left i {
+            animation: arrowBounceLeft 1.15s ease-in-out infinite;
         }
     </style>
 </head>
@@ -38,7 +48,7 @@
         </div>
 
         <!-- ຕົວຟອມ -->
-        <form id="registrationForm" class="px-3.5 py-6 sm:p-8">
+        <form id="registrationForm" enctype="multipart/form-data" class="px-3.5 py-6 sm:p-8">
 
             <!-- ================= ໜ້າທີ 1: ຂໍ້ມູນສ່ວນຕົວ, ທີ່ຢູ່, ຊ່ອງທາງຕິດຕໍ່ ================= -->
             <div id="step1" class="space-y-6 sm:space-y-7">
@@ -52,7 +62,6 @@
                         <h2 class="text-[17px] font-bold text-indigo-950">ຂໍ້ມູນສ່ວນຕົວ</h2>
                     </div>
 
-                    <!-- ຊື່ ແລະ ນາມສະກຸນ -->
                     <div id="box-fullname" class="relative rounded-xl border border-slate-300 bg-white transition-all duration-200">
                         <label for="fullname" id="label-fullname"
                             class="pointer-events-none absolute left-11 top-1/2 -translate-y-1/2 text-[15px] text-slate-400 bg-white px-1.5 transition-all duration-200">
@@ -65,7 +74,6 @@
                             class="w-full pl-11 pr-4 py-3.5 rounded-xl bg-transparent text-slate-800 text-[15px] placeholder:text-slate-400 focus:outline-none">
                     </div>
 
-                    <!-- ໂຮງຮຽນ -->
                     <div id="box-school" class="relative rounded-xl border border-slate-300 bg-white transition-all duration-200">
                         <label for="school" id="label-school"
                             class="pointer-events-none absolute left-11 top-1/2 -translate-y-1/2 text-[15px] text-slate-400 bg-white px-1.5 transition-all duration-200">
@@ -88,7 +96,6 @@
                         <h2 class="text-[17px] font-bold text-indigo-950">ທີ່ຢູ່ປັດຈຸບັນ</h2>
                     </div>
 
-                    <!-- ແຂວງ (Dropdown ສູງສຸດ 5 ລາຍການ + ລູກເລື່ອນ) -->
                     <div id="box-province" class="relative rounded-xl border border-slate-300 bg-white transition-all duration-200">
                         <label for="provinceBtn" id="label-province"
                             class="pointer-events-none absolute left-4 -top-2.5 text-[13px] font-medium text-blue-600 bg-white px-1.5 transition-all duration-200 z-10">
@@ -105,7 +112,6 @@
                         </ul>
                     </div>
 
-                    <!-- ເມືອງ (Dropdown ສູງສຸດ 5 ລາຍການ + ລູກເລື່ອນ) -->
                     <div id="box-district" class="relative rounded-xl border border-slate-300 bg-slate-50 transition-all duration-200">
                         <label for="districtBtn" id="label-district"
                             class="pointer-events-none absolute left-4 -top-2.5 text-[13px] font-medium text-blue-600 bg-white px-1.5 transition-all duration-200 z-10">
@@ -132,7 +138,6 @@
                         <h2 class="text-[17px] font-bold text-indigo-950">ຊ່ອງທາງການຕິດຕໍ່</h2>
                     </div>
 
-                    <!-- ເບີ WhatsApp -->
                     <div id="box-phone" class="relative rounded-xl border border-slate-300 bg-white transition-all duration-200">
                         <label for="phone" id="label-phone"
                             class="pointer-events-none absolute left-11 top-1/2 -translate-y-1/2 text-[15px] text-slate-400 bg-white px-1.5 transition-all duration-200">
@@ -145,7 +150,6 @@
                             class="w-full pl-11 pr-4 py-3.5 rounded-xl bg-transparent text-slate-800 text-[15px] placeholder:text-slate-400 focus:outline-none">
                     </div>
 
-                    <!-- ຊື່ Facebook -->
                     <div id="box-facebook" class="relative rounded-xl border border-slate-300 bg-white transition-all duration-200">
                         <label for="facebook" id="label-facebook"
                             class="pointer-events-none absolute left-11 top-1/2 -translate-y-1/2 text-[15px] text-slate-400 bg-white px-1.5 transition-all duration-200">
@@ -159,7 +163,7 @@
                     </div>
                 </div>
 
-                <!-- ປຸ່ມຕໍ່ໄປ (ໄປໜ້າ 2) -->
+                <!-- ປຸ່ມຕໍ່ໄປ -->
                 <div class="pt-2">
                     <button type="button" id="nextStepBtn"
                         class="w-full bg-blue-600 hover:bg-blue-700 active:bg-blue-800 text-white font-semibold text-base py-3.5 px-6 rounded-xl shadow-md hover:shadow-lg transition duration-200 flex items-center justify-center gap-2 cursor-pointer">
@@ -169,8 +173,8 @@
                 </div>
             </div>
 
-            <!-- ================= ໜ້າທີ 2: ເລືອກຄອສຮຽນ (ເລື່ອນຊ້າຍ-ຂວາ ບໍ່ມີລູກເລື່ອນ) ================= -->
-            <div id="step2" class="hidden space-y-5">
+            <!-- ================= ໜ້າທີ 2: ເລືອກຄອສ -> ສະຫຼຸບຄອສ -> ຊຳລະຄ່າເທີມ -> ສະລິບໂອນເງິນ -> ຮູບນັກຮຽນ ================= -->
+            <div id="step2" class="hidden space-y-6">
                 <div class="flex items-center gap-3">
                     <div class="w-9 h-9 rounded-lg bg-amber-100 text-amber-600 flex items-center justify-center">
                         <i class="fa-solid fa-atom text-lg"></i>
@@ -179,13 +183,195 @@
                 </div>
 
                 <input type="hidden" id="course" name="course">
+                <input type="hidden" id="coursePrice" name="course_price">
 
-                <!-- ວາງລຽງຕາມລວງນອນ + ເລື່ອນຊ້າຍ-ຂວາ + ເຊື່ອງລູກເລື່ອນ -->
-                <div id="courseList" class="no-scrollbar flex items-stretch gap-3 overflow-x-auto py-1 snap-x snap-mandatory">
-                    <!-- ກາດຄອສຈະຖືກສ້າງດ້ວຍ JS ດ້ານລຸ່ມ -->
+                <!-- 1. ລາຍການຄອສ + ປຸ່ມລູກສອນວົງມົນພື້ນສີຂາວໂປ່ງແສງ -->
+                <div class="relative">
+                    <button type="button" id="scrollCourseLeftBtn" aria-label="ເລື່ອນຄອສກ່ອນໜ້າ"
+                        class="hidden arrow-idle-left absolute left-2 top-1/2 -translate-y-1/2 z-20 w-11 h-11 rounded-full bg-white/90 hover:bg-white text-blue-600 shadow-lg ring-1 ring-white/80 backdrop-blur-xs flex items-center justify-center active:scale-90 transition cursor-pointer">
+                        <i class="fa-solid fa-arrow-left text-base"></i>
+                    </button>
+
+                    <div id="courseList" class="no-scrollbar flex items-stretch gap-3 overflow-x-auto py-1 snap-x snap-mandatory scroll-smooth"></div>
+
+                    <button type="button" id="scrollCourseRightBtn" aria-label="ເລື່ອນຄອສຕໍ່ໄປ"
+                        class="arrow-idle-right absolute right-2 top-1/2 -translate-y-1/2 z-20 w-11 h-11 rounded-full bg-white/90 hover:bg-white text-blue-600 shadow-lg ring-1 ring-white/80 backdrop-blur-xs flex items-center justify-center active:scale-90 transition cursor-pointer">
+                        <i class="fa-solid fa-arrow-right text-base"></i>
+                    </button>
                 </div>
 
-                <!-- ປຸ່ມກັບຄືນ ແລະ ປຸ່ມສົ່ງຂໍ້ມູນ -->
+                <!-- 2. ກ່ອງສະຫຼຸບວິຊາທີ່ເລືອກຮຽນ -->
+                <div id="selectedCourseSummary" class="hidden relative overflow-hidden rounded-2xl bg-gradient-to-br from-emerald-50 via-white to-teal-50 border border-emerald-200/80 shadow-[0_10px_28px_-12px_rgba(16,185,129,0.35)] p-4 sm:p-5">
+                    <div class="absolute -right-6 -top-6 w-24 h-24 rounded-full bg-emerald-200/35 blur-2xl pointer-events-none"></div>
+                    <div class="relative flex items-start justify-between gap-3">
+                        <div class="flex items-start gap-3 min-w-0">
+                            <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-emerald-500 to-teal-500 text-white shadow-md shadow-emerald-500/25 flex items-center justify-center shrink-0">
+                                <i class="fa-solid fa-book-open-reader text-lg"></i>
+                            </div>
+                            <div class="min-w-0 space-y-1">
+                                <div class="flex items-center gap-2 flex-wrap">
+                                    <span class="inline-flex items-center gap-1 rounded-full bg-emerald-100 text-emerald-700 px-2.5 py-0.5 text-[11px] font-bold tracking-wide">
+                                        <i class="fa-solid fa-circle-check"></i> ສະຫຼຸບວິຊາທີ່ເລືອກຮຽນ
+                                    </span>
+                                </div>
+                                <h4 id="summaryCourseTitle" class="text-[15px] sm:text-base font-bold text-slate-900 leading-snug"></h4>
+                                <p id="summaryCourseSchedule" class="text-xs text-slate-600 flex items-center gap-1.5 flex-wrap"></p>
+                                <div class="pt-1">
+                                    <span id="summaryCoursePrice" class="inline-flex items-center rounded-lg bg-white border border-emerald-200 px-2.5 py-1 text-sm font-bold text-emerald-700 shadow-xs"></span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <button type="button" id="cancelCourseBtn"
+                            class="shrink-0 rounded-xl border border-rose-200 bg-white/90 hover:bg-rose-50 text-rose-600 px-3 py-2 text-xs font-bold shadow-xs active:scale-95 transition flex items-center gap-1.5 cursor-pointer">
+                            <i class="fa-solid fa-trash-can"></i>
+                            <span>ຍົກເລີກ</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- 3. ຊຳລະຄ່າເທີມ (ຄືຮູບທີ 2 ແປະໆ) -->
+                <div class="space-y-4 pt-1">
+                    <div class="flex items-start gap-3">
+                        <i class="fa-solid fa-qrcode text-emerald-600 text-[22px] mt-0.5 shrink-0"></i>
+                        <div>
+                            <h3 class="text-[20px] font-bold text-purple-950 leading-tight">ຊຳລະຄ່າເທີມ</h3>
+                            <p class="text-[14px] text-slate-500 mt-1">ສະແກນ QR ຜ່ານແອັບທະນາຄານ (BCEL One)</p>
+                        </div>
+                    </div>
+
+                    <div class="rounded-[28px] bg-slate-50/95 border border-slate-200/75 shadow-[0_14px_34px_-16px_rgba(15,23,42,0.16)] p-5 sm:p-7 space-y-6">
+                        <div class="flex items-center justify-center pt-1">
+                            <div class="rounded-3xl bg-white p-4 shadow-[0_12px_30px_-10px_rgba(15,23,42,0.14)] ring-1 ring-slate-200/60 w-60 h-60 sm:w-64 sm:h-64 flex items-center justify-center overflow-hidden">
+                                <img id="qrImage" src="" alt="" class="hidden w-full h-full object-contain rounded-2xl">
+                            </div>
+                        </div>
+
+                        <div class="space-y-3 text-left">
+                            <div class="flex items-center gap-2 text-[15px] font-bold text-blue-600">
+                                <i class="fa-solid fa-circle-info"></i>
+                                <span>ລາຍລະອຽດບັນຊີ:</span>
+                            </div>
+
+                            <div class="text-[15px] text-slate-600">
+                                <span class="font-bold text-slate-800">ທະນາຄານ:</span>
+                                <span class="ml-1">BCEL (ທພຕລ)</span>
+                            </div>
+
+                            <div class="text-[15px] text-slate-600">
+                                <span class="font-bold text-slate-800">ຊື່ບັນຊີ:</span>
+                                <span class="ml-1">YERMOUA KERMOUA MR</span>
+                            </div>
+
+                            <div class="flex items-center justify-between gap-3 pt-1">
+                                <div class="text-[15px]">
+                                    <span class="font-bold text-slate-800">ເລກບັນຊີ:</span>
+                                    <span id="accountNumber" class="font-semibold text-blue-600 ml-1 tracking-wide">1601-2356-7234-0</span>
+                                </div>
+
+                                <button type="button" id="copyAccountBtn"
+                                    class="shrink-0 rounded-2xl border border-slate-200 bg-white hover:bg-slate-50 active:scale-95 text-slate-700 px-4 py-2 text-[14px] font-semibold flex items-center gap-2 shadow-2xs transition cursor-pointer">
+                                    <i class="fa-regular fa-copy text-blue-600"></i>
+                                    <span>ກັອບປີ້</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 4. ຫຼັກຖານການໂອນ & ຮູບນັກຮຽນ (ຮູບໂອນເງິນ ຢູ່ກ່ອນ ຮູບນັກຮຽນ) -->
+                <div class="space-y-4">
+                    <div class="flex items-center gap-3">
+                        <div class="w-9 h-9 rounded-lg bg-indigo-100 text-indigo-600 flex items-center justify-center">
+                            <i class="fa-solid fa-cloud-arrow-up text-lg"></i>
+                        </div>
+                        <h3 class="text-[16px] font-bold text-indigo-950">ແນບຫຼັກຖານການໂອນ & ຮູບນັກຮຽນ</h3>
+                    </div>
+
+                    <!-- (1) ຮູບສະລິບໂອນເງິນ + ຈຳນວນເງິນ (ຢູ່ກ່ອນ) -->
+                    <div class="rounded-2xl border border-emerald-200 bg-gradient-to-b from-emerald-50/60 to-white p-4 sm:p-5 shadow-[0_8px_24px_-12px_rgba(16,185,129,0.28)] space-y-3.5">
+                        <div class="flex items-center justify-between gap-2">
+                            <div class="flex items-center gap-2.5">
+                                <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-emerald-500 to-teal-500 text-white shadow-sm flex items-center justify-center">
+                                    <i class="fa-solid fa-receipt text-base"></i>
+                                </div>
+                                <div>
+                                    <h4 class="text-sm font-bold text-slate-900">ຮູບສະລິບໂອນເງິນ</h4>
+                                    <p class="text-[11px] text-slate-500">ຮອງຮັບ JPG, PNG, WEBP (ສູງສຸດ 5 MB)</p>
+                                </div>
+                            </div>
+                            <button type="button" id="removeSlipBtn"
+                                class="hidden rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-600 px-2.5 py-1 text-xs font-bold transition cursor-pointer">
+                                <i class="fa-solid fa-xmark mr-1"></i>ລຶບ
+                            </button>
+                        </div>
+
+                        <label for="paymentSlip" id="slipDropLabel"
+                            class="group flex items-center gap-3 rounded-xl border-2 border-dashed border-emerald-300 bg-white/90 hover:border-emerald-500 hover:bg-emerald-50/60 px-4 py-3.5 transition cursor-pointer">
+                            <div class="w-10 h-10 rounded-xl bg-emerald-100 text-emerald-600 group-hover:scale-105 transition flex items-center justify-center shrink-0">
+                                <i class="fa-solid fa-file-arrow-up text-lg"></i>
+                            </div>
+                            <div class="min-w-0 flex-1">
+                                <p class="text-sm font-semibold text-slate-800">ກົດເພື່ອເລືອກຮູບສະລິບໂອນເງິນ</p>
+                                <p id="paymentSlipMeta" class="text-xs text-slate-500 truncate mt-0.5">ຍັງບໍ່ໄດ້ເລືອກໄຟລ໌</p>
+                            </div>
+                        </label>
+                        <input type="file" id="paymentSlip" name="payment_slip" accept="image/png,image/jpeg,image/webp" class="hidden">
+                        <input type="hidden" id="paymentSlipLocation" name="payment_slip_location">
+
+                        <div class="pt-1">
+                            <label for="paidAmount" class="block text-sm font-semibold text-slate-800 mb-1.5">
+                                ຈຳນວນເງິນທີ່ໂອນ (ກີບ) <span id="amountRequiredMark" class="hidden text-rose-500">*</span>
+                            </label>
+                            <div class="relative">
+                                <span class="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3.5 text-emerald-600">
+                                    <i class="fa-solid fa-money-bill-wave"></i>
+                                </span>
+                                <input type="number" id="paidAmount" name="paid_amount" min="1000" step="1000" inputmode="numeric"
+                                    placeholder="ເຊັ່ນ 599000"
+                                    class="w-full rounded-xl border border-slate-300 bg-white pl-10 pr-14 py-3 text-sm font-semibold text-slate-800 focus:outline-none focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20">
+                                <span class="pointer-events-none absolute inset-y-0 right-0 flex items-center pr-3.5 text-xs font-bold text-slate-400">
+                                    ກີບ
+                                </span>
+                            </div>
+                            <p id="amountHint" class="text-xs text-slate-500 mt-1.5"></p>
+                        </div>
+                    </div>
+
+                    <!-- (2) ຮູບນັກຮຽນ (ຢູ່ຫຼັງຮູບໂອນເງິນ) -->
+                    <div class="rounded-2xl border border-blue-200 bg-gradient-to-b from-blue-50/60 to-white p-4 sm:p-5 shadow-[0_8px_24px_-12px_rgba(37,99,235,0.24)] space-y-3">
+                        <div class="flex items-center justify-between gap-2">
+                            <div class="flex items-center gap-2.5">
+                                <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-blue-500 to-indigo-600 text-white shadow-sm flex items-center justify-center">
+                                    <i class="fa-solid fa-id-card text-base"></i>
+                                </div>
+                                <div>
+                                    <h4 class="text-sm font-bold text-slate-900">ຮູບນັກຮຽນ <span class="text-rose-500">*</span></h4>
+                                    <p class="text-[11px] text-slate-500">ໃຊ້ສຳລັບບັດນັກຮຽນ & ຢືນຢັນຕົວຕົນ</p>
+                                </div>
+                            </div>
+                            <button type="button" id="removeStudentPhotoBtn"
+                                class="hidden rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-600 px-2.5 py-1 text-xs font-bold transition cursor-pointer">
+                                <i class="fa-solid fa-xmark mr-1"></i>ລຶບ
+                            </button>
+                        </div>
+
+                        <label for="studentPhoto" id="studentDropLabel"
+                            class="group flex items-center gap-3 rounded-xl border-2 border-dashed border-blue-300 bg-white/90 hover:border-blue-500 hover:bg-blue-50/60 px-4 py-3.5 transition cursor-pointer">
+                            <div class="w-10 h-10 rounded-xl bg-blue-100 text-blue-600 group-hover:scale-105 transition flex items-center justify-center shrink-0">
+                                <i class="fa-solid fa-camera text-lg"></i>
+                            </div>
+                            <div class="min-w-0 flex-1">
+                                <p class="text-sm font-semibold text-slate-800">ກົດເພື່ອເລືອກຮູບນັກຮຽນ</p>
+                                <p id="studentPhotoMeta" class="text-xs text-slate-500 truncate mt-0.5">ຍັງບໍ່ໄດ້ເລືອກໄຟລ໌</p>
+                            </div>
+                        </label>
+                        <input type="file" id="studentPhoto" name="student_photo" accept="image/png,image/jpeg,image/webp" class="hidden">
+                        <input type="hidden" id="studentPhotoLocation" name="student_photo_location">
+                    </div>
+                </div>
+
+                <!-- ປຸ່ມກັບຄືນ ແລະ ສົ່ງຂໍ້ມູນ -->
                 <div class="pt-2 flex items-center gap-3">
                     <button type="button" id="prevStepBtn"
                         class="w-1/3 bg-slate-200 hover:bg-slate-300 active:bg-slate-400 text-slate-800 font-semibold text-base py-3.5 px-4 rounded-xl transition duration-200 flex items-center justify-center gap-2 cursor-pointer">
@@ -205,7 +391,7 @@
     </div>
 
     <script>
-        // ກຳນົດຂໍ້ຄວາມດ້ານໃນ (placeholder) ຕອນກົດເຂົ້າໄປ / ຕອນຂໍ້ຄວາມເລື່ອນຂຶ້ນຂອບຂອງແຕ່ລະຊ່ອງ
+        // ================= Floating Labels =================
         const floatingConfigs = [
             { id: "fullname", activePlaceholder: "ປ້ອນຊື່ ແລະ ນາມສະກຸນ" },
             { id: "school", activePlaceholder: "ປ້ອນໂຮງຮຽນ" },
@@ -250,36 +436,17 @@
             input.addEventListener("focus", () => syncFloatingState(true));
             input.addEventListener("blur", () => syncFloatingState(false));
             input.addEventListener("input", () => syncFloatingState(document.activeElement === input));
-
             syncFloatingState(false);
         });
 
-        // ຂໍ້ມູນແຂວງ ແລະ ເມືອງ
+        // ================= ແຂວງ ແລະ ເມືອງ =================
         const locationData = {
-            "ນະຄອນຫຼວງວຽງຈັນ": [
-                "ຈັນທະບູລີ", "ສີໂຄດຕະບອງ", "ໄຊເສດຖາ", "ສີສັດຕະນາກ",
-                "ນາຊາຍທອງ", "ໄຊທານີ", "ຫາດຊາຍຟອງ", "ສັງທອງ", "ປາກງື່ມ"
-            ],
-            "ຊຽງຂວາງ": [
-                "ແປກ", "ຄຳ", "ໜອງແຮດ", "ຄູນ", "ໝອກ", "ພູກູດ", "ຜາໄຊ"
-            ],
-            "ຫຼວງພະບາງ": [
-                "ຫຼວງພະບາງ", "ຊຽງເງິນ", "ນານ", "ປາກອູ", "ນ້ຳບາກ", "ງອຍ",
-                "ປາກແຊງ", "ໂພນໄຊ", "ຈອມເພັດ", "ວຽງຄຳ", "ພູຄູນ", "ໂພນທອງ"
-            ],
-            "ວຽງຈັນ": [
-                "ໂພນໂຮງ", "ທຸລະຄົມ", "ແກ້ວອຸດົມ", "ກາສີ", "ວັງວຽງ", "ເຟືອງ",
-                "ຊະນະຄາມ", "ແມດ", "ວຽງຄຳ", "ຫີນເຫີບ", "ໝື່ນ"
-            ],
-            "ຈຳປາສັກ": [
-                "ປາກເຊ", "ຊະນະສົມບູນ", "ບາຈຽງຈະເລີນສຸກ", "ປາກຊ່ອງ", "ປະທຸມພອນ",
-                "ໂພນທອງ", "ຈຳປາສັກ", "ສຸຂຸມາ", "ມຸນລະປະໂມກ", "ໂຂງ"
-            ],
-            "ສະຫວັນນະເຂດ": [
-                "ໄກສອນ ພົມວິຫານ", "ອຸທຸມພອນ", "ອາດສະພັງທອງ", "ອາດສະພອນ",
-                "ໄຊບູລີ", "ວິລະບູລີ", "ອາດທອງ", "ເຊໂປນ", "ນອງ", "ທ່າປາງທອງ",
-                "ສອງຄອນ", "ປາກຊ່ອງ", "ພີນ", "ນົກກະເພົາ", "ໄຊພູທອງ"
-            ]
+            "ນະຄອນຫຼວງວຽງຈັນ": ["ຈັນທະບູລີ", "ສີໂຄດຕະບອງ", "ໄຊເສດຖາ", "ສີສັດຕະນາກ", "ນາຊາຍທອງ", "ໄຊທານີ", "ຫາດຊາຍຟອງ", "ສັງທອງ", "ປາກງື່ມ"],
+            "ຊຽງຂວາງ": ["ແປກ", "ຄຳ", "ໜອງແຮດ", "ຄູນ", "ໝອກ", "ພູກູດ", "ຜາໄຊ"],
+            "ຫຼວງພະບາງ": ["ຫຼວງພະບາງ", "ຊຽງເງິນ", "ນານ", "ປາກອູ", "ນ້ຳບາກ", "ງອຍ", "ປາກແຊງ", "ໂພນໄຊ", "ຈອມເພັດ", "ວຽງຄຳ", "ພູຄູນ", "ໂພນທອງ"],
+            "ວຽງຈັນ": ["ໂພນໂຮງ", "ທຸລະຄົມ", "ແກ້ວອຸດົມ", "ກາສີ", "ວັງວຽງ", "ເຟືອງ", "ຊະນະຄາມ", "ແມດ", "ວຽງຄຳ", "ຫີນເຫີບ", "ໝື່ນ"],
+            "ຈຳປາສັກ": ["ປາກເຊ", "ຊະນະສົມບູນ", "ບາຈຽງຈະເລີນສຸກ", "ປາກຊ່ອງ", "ປະທຸມພອນ", "ໂພນທອງ", "ຈຳປາສັກ", "ສຸຂຸມາ", "ມຸນລະປະໂມກ", "ໂຂງ"],
+            "ສະຫວັນນະເຂດ": ["ໄກສອນ ພົມວິຫານ", "ອຸທຸມພອນ", "ອາດສະພັງທອງ", "ອາດສະພອນ", "ໄຊບູລີ", "ວິລະບູລີ", "ອາດທອງ", "ເຊໂປນ", "ນອງ", "ທ່າປາງທອງ", "ສອງຄອນ", "ປາກຊ່ອງ", "ພີນ", "ນົກກະເພົາ", "ໄຊພູທອງ"]
         };
 
         const provinceInput = document.getElementById("province");
@@ -295,9 +462,7 @@
 
         function closeAllMenus(exceptMenu = null) {
             [provinceMenu, districtMenu].forEach(menu => {
-                if (menu !== exceptMenu) {
-                    menu.classList.add("hidden");
-                }
+                if (menu !== exceptMenu) menu.classList.add("hidden");
             });
         }
 
@@ -315,14 +480,12 @@
             });
         }
 
-        // ໂຫຼດລາຍຊື່ແຂວງ (5 ລາຍການ x 40px = 200px max-h-[200px])
         renderOptions(provinceMenu, Object.keys(locationData), (selectedProvince) => {
             provinceInput.value = selectedProvince;
             provinceLabel.textContent = selectedProvince;
             provinceLabel.classList.remove("text-slate-400");
             provinceLabel.classList.add("text-slate-800");
 
-            // ຣີເຊັດ ແລະ ໂຫຼດລາຍຊື່ເມືອງຕາມແຂວງ
             districtInput.value = "";
             districtLabel.textContent = "----- ກະລຸນາເລືອກເມືອງ -----";
             districtLabel.classList.remove("text-slate-800");
@@ -351,8 +514,7 @@
             e.stopPropagation();
             const isHidden = provinceMenu.classList.contains("hidden");
             closeAllMenus(provinceMenu);
-            if (isHidden) provinceMenu.classList.remove("hidden");
-            else provinceMenu.classList.add("hidden");
+            provinceMenu.classList.toggle("hidden", !isHidden);
         });
 
         districtBtn.addEventListener("click", (e) => {
@@ -360,70 +522,73 @@
             e.stopPropagation();
             const isHidden = districtMenu.classList.contains("hidden");
             closeAllMenus(districtMenu);
-            if (isHidden) districtMenu.classList.remove("hidden");
-            else districtMenu.classList.add("hidden");
+            districtMenu.classList.toggle("hidden", !isHidden);
         });
 
-        document.addEventListener("click", () => {
-            closeAllMenus();
-        });
+        document.addEventListener("click", () => closeAllMenus());
 
-        // ================= ຂໍ້ມູນຄອສຮຽນ (ໜ້າທີ 2 - ກວ້າງເຕັມພື້ນທີ່ຟອມ) =================
+        // ================= ຂໍ້ມູນຄອສ + ສະຫຼຸບ + ຍົກເລີກ + ປຸ່ມເລື່ອນ =================
         const courseData = [
-            {
-                title: "ຫ້ອງຮຽນ Online ຟີຊິກສາດ ມ.4",
-                price: "599,000 ກີບ / ເທີມ",
-                days: "ມື້ຮຽນ: ວັນຈັນ-ພຸດ-ສຸກ",
-                time: "ເວລາ: 19:00 - 20:00 ໂມງ",
-                term: "ສົກຮຽນ: 2026-2027",
-                gradient: "from-indigo-400 via-blue-400 to-sky-400",
-                shadow: "shadow-blue-400/20"
-            },
-            {
-                title: "ຫ້ອງຮຽນ Online ຟີຊິກສາດ ມ.5+6",
-                price: "599,000 ກີບ / ເທີມ",
-                days: "ມື້ຮຽນ: ວັນອັງຄານ-ພະຫັດ-ເສົາ",
-                time: "ເວລາ: 19:00 - 20:00 ໂມງ",
-                term: "ສົກຮຽນ: 2026-2027",
-                gradient: "from-teal-400 via-emerald-400 to-green-400",
-                shadow: "shadow-emerald-400/20"
-            },
-            {
-                title: "ຫ້ອງຮຽນ Online ຟີຊິກສາດ ມ.7-ປົກກະຕິ",
-                price: "599,000 ກີບ / ເທີມ",
-                days: "ມື້ຮຽນ: ວັນຈັນ-ພຸດ-ສຸກ",
-                time: "ເວລາ: 20:15 - 21:15 ໂມງ",
-                term: "ສົກຮຽນ: 2026-2027",
-                gradient: "from-violet-400 via-purple-400 to-fuchsia-400",
-                shadow: "shadow-purple-400/20"
-            },
-            {
-                title: "ຫ້ອງຮຽນ Online ຟີຊິກສາດ ມ.7-VIP",
-                price: "899,000 ກີບ / ເທີມ",
-                days: "ມື້ຮຽນ: ວັນຈັນ-ເສົາ",
-                time: "ເວລາ: 20:15 - 21:30 ໂມງ",
-                term: "ສົກຮຽນ: 2026-2027",
-                gradient: "from-amber-400 via-orange-400 to-rose-300",
-                shadow: "shadow-amber-400/20"
-            },
-            {
-                title: "ຫ້ອງຮຽນ Online ໜຶ່ງຕໍ່ໜຶ່ງ",
-                price: "ຕາມຕົກລົງ / ຊົ່ວໂມງ",
-                days: "ມື້ຮຽນ: ເລືອກມື້ໄດ້ຕາມສະດວກ",
-                time: "ເວລາ: ກຳນົດເວລາຮ່ວມກັນ",
-                term: "ສົກຮຽນ: 2026-2027",
-                gradient: "from-rose-400 via-pink-400 to-purple-400",
-                shadow: "shadow-rose-400/20"
-            }
+            { title: "ຫ້ອງຮຽນ Online ຟີຊິກສາດ ມ.4", price: "599,000 ກີບ / ເທີມ", numericPrice: 599000, days: "ມື້ຮຽນ: ວັນຈັນ-ພຸດ-ສຸກ", time: "ເວລາ: 19:00 - 20:00 ໂມງ", term: "ສົກຮຽນ: 2026-2027", gradient: "from-indigo-400 via-blue-400 to-sky-400", shadow: "shadow-blue-400/20" },
+            { title: "ຫ້ອງຮຽນ Online ຟີຊິກສາດ ມ.5+6", price: "599,000 ກີບ / ເທີມ", numericPrice: 599000, days: "ມື້ຮຽນ: ວັນອັງຄານ-ພະຫັດ-ເສົາ", time: "ເວລາ: 19:00 - 20:00 ໂມງ", term: "ສົກຮຽນ: 2026-2027", gradient: "from-teal-400 via-emerald-400 to-green-400", shadow: "shadow-emerald-400/20" },
+            { title: "ຫ້ອງຮຽນ Online ຟີຊິກສາດ ມ.7-ປົກກະຕິ", price: "599,000 ກີບ / ເທີມ", numericPrice: 599000, days: "ມື້ຮຽນ: ວັນຈັນ-ພຸດ-ສຸກ", time: "ເວລາ: 20:15 - 21:15 ໂມງ", term: "ສົກຮຽນ: 2026-2027", gradient: "from-violet-400 via-purple-400 to-fuchsia-400", shadow: "shadow-purple-400/20" },
+            { title: "ຫ້ອງຮຽນ Online ຟີຊິກສາດ ມ.7-VIP", price: "899,000 ກີບ / ເທີມ", numericPrice: 899000, days: "ມື້ຮຽນ: ວັນຈັນ-ເສົາ", time: "ເວລາ: 20:15 - 21:30 ໂມງ", term: "ສົກຮຽນ: 2026-2027", gradient: "from-amber-400 via-orange-400 to-rose-300", shadow: "shadow-amber-400/20" },
+            { title: "ຫ້ອງຮຽນ Online ໜຶ່ງຕໍ່ໜຶ່ງ", price: "ຕາມຕົກລົງ / ຊົ່ວໂມງ", numericPrice: null, days: "ມື້ຮຽນ: ເລືອກມື້ໄດ້ຕາມສະດວກ", time: "ເວລາ: ກຳນົດເວລາຮ່ວມກັນ", term: "ສົກຮຽນ: 2026-2027", gradient: "from-rose-400 via-pink-400 to-purple-400", shadow: "shadow-rose-400/20" }
         ];
 
         const courseListEl = document.getElementById("courseList");
+        const scrollCourseLeftBtn = document.getElementById("scrollCourseLeftBtn");
+        const scrollCourseRightBtn = document.getElementById("scrollCourseRightBtn");
         const courseInput = document.getElementById("course");
+        const coursePriceInput = document.getElementById("coursePrice");
+        const selectedCourseSummary = document.getElementById("selectedCourseSummary");
+        const summaryCourseTitle = document.getElementById("summaryCourseTitle");
+        const summaryCoursePrice = document.getElementById("summaryCoursePrice");
+        const summaryCourseSchedule = document.getElementById("summaryCourseSchedule");
+        const cancelCourseBtn = document.getElementById("cancelCourseBtn");
 
-        const defaultBtnClass =
-            "select-course-btn shrink-0 whitespace-nowrap px-4 py-2 rounded-xl text-[13px] sm:text-sm font-bold bg-white text-slate-900 hover:bg-blue-50 shadow-sm active:scale-95 transition-all duration-150 cursor-pointer flex items-center gap-1.5";
-        const activeBtnClass =
-            "select-course-btn shrink-0 whitespace-nowrap px-4 py-2 rounded-xl text-[13px] sm:text-sm font-bold bg-emerald-500 text-white ring-2 ring-white shadow-md active:scale-95 transition-all duration-150 cursor-pointer flex items-center gap-1.5";
+        let selectedCourseObj = null;
+
+        const defaultBtnClass = "select-course-btn shrink-0 whitespace-nowrap px-4 py-2 rounded-xl text-[13px] sm:text-sm font-bold bg-white text-slate-900 hover:bg-blue-50 shadow-sm active:scale-95 transition-all duration-150 cursor-pointer flex items-center gap-1.5";
+        const activeBtnClass = "select-course-btn shrink-0 whitespace-nowrap px-4 py-2 rounded-xl text-[13px] sm:text-sm font-bold bg-emerald-500 text-white ring-2 ring-white shadow-md active:scale-95 transition-all duration-150 cursor-pointer flex items-center gap-1.5";
+
+        function syncCourseSelectionUI() {
+            document.querySelectorAll(".course-item").forEach((card) => {
+                const item = courseData[Number(card.dataset.index)];
+                const btn = card.querySelector(".select-course-btn");
+                const isSelected = selectedCourseObj && selectedCourseObj.title === item.title;
+
+                card.classList.toggle("border-white", isSelected);
+                card.classList.toggle("ring-4", isSelected);
+                card.classList.toggle("ring-white/40", isSelected);
+                card.classList.toggle("border-transparent", !isSelected);
+
+                btn.className = isSelected ? activeBtnClass : defaultBtnClass;
+                btn.innerHTML = isSelected
+                    ? `<i class="fa-solid fa-check"></i><span>ເລືອກແລ້ວ</span>`
+                    : `<span class="btn-text">ເລືອກຄອສນີ້</span>`;
+            });
+
+            if (selectedCourseObj) {
+                courseInput.value = selectedCourseObj.title;
+                coursePriceInput.value = selectedCourseObj.price;
+
+                selectedCourseSummary.classList.remove("hidden");
+                summaryCourseTitle.textContent = selectedCourseObj.title;
+                summaryCoursePrice.textContent = selectedCourseObj.price;
+                summaryCourseSchedule.innerHTML = `<i class="fa-regular fa-calendar"></i><span>${selectedCourseObj.days}</span><span class="text-slate-300">|</span><i class="fa-regular fa-clock"></i><span>${selectedCourseObj.time}</span>`;
+            } else {
+                courseInput.value = "";
+                coursePriceInput.value = "";
+                selectedCourseSummary.classList.add("hidden");
+            }
+            validatePaidAmountHint();
+        }
+
+        function toggleCourse(item) {
+            selectedCourseObj = (selectedCourseObj && selectedCourseObj.title === item.title) ? null : item;
+            syncCourseSelectionUI();
+        }
 
         courseData.forEach((item, index) => {
             const card = document.createElement("div");
@@ -434,7 +599,6 @@
                 <div>
                     <h3 class="text-[15px] sm:text-[17px] font-bold text-white leading-snug whitespace-nowrap">${item.title}</h3>
                     <p class="text-[15px] sm:text-[17px] font-bold text-white/95 mt-1.5 whitespace-nowrap">${item.price}</p>
-
                     <div class="mt-2 space-y-1 text-[13px] sm:text-[14px] text-white/95">
                         <div class="flex items-center gap-2 whitespace-nowrap">
                             <i class="fa-regular fa-calendar text-white/85 w-4 text-center shrink-0"></i>
@@ -446,44 +610,152 @@
                         </div>
                     </div>
                 </div>
-
                 <div class="mt-3 flex items-center justify-between gap-2">
                     <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-white/25 text-white text-xs font-semibold whitespace-nowrap">
                         <i class="fa-solid fa-graduation-cap shrink-0"></i>
                         <span>${item.term}</span>
                     </span>
-
-                    <button type="button" data-course="${item.title}" class="${defaultBtnClass}">
+                    <button type="button" class="${defaultBtnClass}">
                         <span class="btn-text">ເລືອກຄອສນີ້</span>
                     </button>
                 </div>
             `;
 
-            const selectBtn = card.querySelector(".select-course-btn");
-            selectBtn.addEventListener("click", () => {
-                courseInput.value = item.title;
-
-                document.querySelectorAll(".course-item").forEach((c) => {
-                    c.classList.remove("border-white", "ring-4", "ring-white/40");
-                    c.classList.add("border-transparent");
-
-                    const otherBtn = c.querySelector(".select-course-btn");
-                    const otherText = c.querySelector(".btn-text");
-                    otherBtn.className = defaultBtnClass;
-                    otherText.textContent = "ເລືອກຄອສນີ້";
-                });
-
-                card.classList.remove("border-transparent");
-                card.classList.add("border-white", "ring-4", "ring-white/40");
-
-                selectBtn.className = activeBtnClass;
-                selectBtn.querySelector(".btn-text").innerHTML = `<i class="fa-solid fa-check"></i><span>ເລືອກແລ້ວ</span>`;
-            });
-
+            card.querySelector(".select-course-btn").addEventListener("click", () => toggleCourse(item));
             courseListEl.appendChild(card);
         });
 
-        // ================= ສະຫຼັບໜ້າທີ 1 <-> ໜ້າທີ 2 =================
+        cancelCourseBtn.addEventListener("click", () => {
+            selectedCourseObj = null;
+            syncCourseSelectionUI();
+        });
+
+        // ================= ຄວບຄຸມປຸ່ມລູກສອນເລື່ອນຄອສ =================
+        function updateCourseScrollArrows() {
+            const maxScroll = courseListEl.scrollWidth - courseListEl.clientWidth - 4;
+            const currentScroll = courseListEl.scrollLeft;
+
+            scrollCourseLeftBtn.classList.toggle("hidden", currentScroll <= 4);
+            scrollCourseRightBtn.classList.toggle("hidden", maxScroll <= 4 || currentScroll >= maxScroll);
+        }
+
+        scrollCourseLeftBtn.addEventListener("click", () => {
+            courseListEl.scrollBy({ left: -courseListEl.clientWidth * 0.85, behavior: "smooth" });
+        });
+
+        scrollCourseRightBtn.addEventListener("click", () => {
+            courseListEl.scrollBy({ left: courseListEl.clientWidth * 0.85, behavior: "smooth" });
+        });
+
+        courseListEl.addEventListener("scroll", updateCourseScrollArrows);
+        window.addEventListener("resize", updateCourseScrollArrows);
+
+        // ================= ສະແດງ QR ອັດຕະໂນມັດເມື່ອນ້ອງໃສ່ src =================
+        const qrImage = document.getElementById("qrImage");
+        if (qrImage && qrImage.getAttribute("src")) {
+            qrImage.classList.remove("hidden");
+        }
+
+        // ================= Copy Account =================
+        document.getElementById("copyAccountBtn").addEventListener("click", async () => {
+            const acc = document.getElementById("accountNumber").textContent.trim();
+            try {
+                await navigator.clipboard.writeText(acc);
+                alert("ກັອບປີ້ເລກບັນຊີແລ້ວ: " + acc);
+            } catch {
+                alert("ເລກບັນຊີ: " + acc);
+            }
+        });
+
+        // ================= ບີບຮູບ + ເກັບ Location (ບໍ່ສະແດງຮູບ Preview) =================
+        const studentPhotoInput = document.getElementById("studentPhoto");
+        const paymentSlipInput = document.getElementById("paymentSlip");
+        const paidAmountInput = document.getElementById("paidAmount");
+        const amountRequiredMark = document.getElementById("amountRequiredMark");
+        const amountHint = document.getElementById("amountHint");
+
+        async function compressImage(file, maxWidth = 1024, quality = 0.78) {
+            const bitmap = await createImageBitmap(file);
+            const scale = Math.min(1, maxWidth / bitmap.width);
+            const canvas = document.createElement("canvas");
+            canvas.width = Math.round(bitmap.width * scale);
+            canvas.height = Math.round(bitmap.height * scale);
+            canvas.getContext("2d").drawImage(bitmap, 0, 0, canvas.width, canvas.height);
+            return new Promise((resolve) => canvas.toBlob((b) => resolve(b || file), "image/jpeg", quality));
+        }
+
+        function bindFileLocation(inputId, metaId, locId, removeId, dropLabelId, activeBorderClass, folder) {
+            const input = document.getElementById(inputId);
+            const meta = document.getElementById(metaId);
+            const loc = document.getElementById(locId);
+            const removeBtn = document.getElementById(removeId);
+            const dropLabel = document.getElementById(dropLabelId);
+
+            input.addEventListener("change", async () => {
+                const file = input.files?.[0];
+                if (!file) return;
+                if (file.size > 5 * 1024 * 1024) {
+                    alert("ຂະໜາດໄຟລ໌ຕ້ອງບໍ່ເກີນ 5 MB");
+                    input.value = "";
+                    return;
+                }
+                const compressed = await compressImage(file);
+                const safeName = `${Date.now()}_${file.name.replace(/\s+/g, "_")}`;
+                loc.value = `/uploads/${folder}/${safeName}`;
+                meta.textContent = `${loc.value} (${Math.round(compressed.size / 1024)} KB)`;
+                meta.classList.remove("text-slate-500");
+                meta.classList.add("text-emerald-700", "font-medium");
+                dropLabel.classList.add(activeBorderClass, "bg-white");
+                removeBtn.classList.remove("hidden");
+                input._compressedBlob = compressed;
+                validatePaidAmountHint();
+            });
+
+            removeBtn.addEventListener("click", () => {
+                input.value = "";
+                input._compressedBlob = null;
+                loc.value = "";
+                meta.textContent = "ຍັງບໍ່ໄດ້ເລືອກໄຟລ໌";
+                meta.classList.remove("text-emerald-700", "font-medium");
+                meta.classList.add("text-slate-500");
+                dropLabel.classList.remove(activeBorderClass);
+                removeBtn.classList.add("hidden");
+                validatePaidAmountHint();
+            });
+        }
+
+        bindFileLocation("paymentSlip", "paymentSlipMeta", "paymentSlipLocation", "removeSlipBtn", "slipDropLabel", "border-emerald-500", "slips");
+        bindFileLocation("studentPhoto", "studentPhotoMeta", "studentPhotoLocation", "removeStudentPhotoBtn", "studentDropLabel", "border-blue-500", "students");
+
+        function validatePaidAmountHint() {
+            const hasSlip = paymentSlipInput.files && paymentSlipInput.files.length > 0;
+            paidAmountInput.required = hasSlip;
+            amountRequiredMark.classList.toggle("hidden", !hasSlip);
+
+            const val = Number(paidAmountInput.value);
+            if (!val) {
+                amountHint.textContent = hasSlip ? "ກະລຸນາປ້ອນຈຳນວນເງິນທີ່ໂອນຕາມສະລິບ" : "";
+                amountHint.className = "text-xs text-slate-500 mt-1.5";
+                return;
+            }
+
+            const formatted = val.toLocaleString("lo-LA") + " ກີບ";
+            if (selectedCourseObj && selectedCourseObj.numericPrice) {
+                if (val === selectedCourseObj.numericPrice) {
+                    amountHint.textContent = `ຍອດກົງກັບລາຄາຄອສ: ${formatted}`;
+                    amountHint.className = "text-xs text-emerald-600 font-semibold mt-1.5";
+                } else {
+                    amountHint.textContent = `ປ້ອນ ${formatted} (ລາຄາຄອສ: ${selectedCourseObj.numericPrice.toLocaleString("lo-LA")} ກີບ — ລະບົບຈະສົ່ງເຂົ້າລໍຖ້າກວດສອບ)`;
+                    amountHint.className = "text-xs text-amber-600 font-semibold mt-1.5";
+                }
+            } else {
+                amountHint.textContent = `ຈຳນວນເງິນທີ່ປ້ອນ: ${formatted}`;
+                amountHint.className = "text-xs text-slate-600 mt-1.5";
+            }
+        }
+        paidAmountInput.addEventListener("input", validatePaidAmountHint);
+
+        // ================= ສະຫຼັບໜ້າ 1 <-> ໜ້າ 2 =================
         const step1El = document.getElementById("step1");
         const step2El = document.getElementById("step2");
         const nextStepBtn = document.getElementById("nextStepBtn");
@@ -491,14 +763,12 @@
 
         function goToStep(stepNumber) {
             closeAllMenus();
-            if (stepNumber === 2) {
-                step1El.classList.add("hidden");
-                step2El.classList.remove("hidden");
-            } else {
-                step2El.classList.add("hidden");
-                step1El.classList.remove("hidden");
-            }
+            step1El.classList.toggle("hidden", stepNumber !== 1);
+            step2El.classList.toggle("hidden", stepNumber !== 2);
             window.scrollTo({ top: 0, behavior: "smooth" });
+            if (stepNumber === 2) {
+                requestAnimationFrame(updateCourseScrollArrows);
+            }
         }
 
         nextStepBtn.addEventListener("click", () => {
@@ -506,46 +776,32 @@
             const schoolVal = document.getElementById("school").value.trim();
             const phoneVal = document.getElementById("phone").value.trim();
 
-            if (!fullnameVal) {
-                alert("ກະລຸນາປ້ອນຊື່ ແລະ ນາມສະກຸນ");
-                document.getElementById("fullname").focus();
-                return;
-            }
-            if (!schoolVal) {
-                alert("ກະລຸນາປ້ອນໂຮງຮຽນ");
-                document.getElementById("school").focus();
-                return;
-            }
-            if (!provinceInput.value) {
-                alert("ກະລຸນາເລືອກແຂວງ");
-                return;
-            }
-            if (!districtInput.value) {
-                alert("ກະລຸນາເລືອກເມືອງ");
-                return;
-            }
-            if (!phoneVal) {
-                alert("ກະລຸນາປ້ອນເບີ WhatsApp");
-                document.getElementById("phone").focus();
-                return;
-            }
-
+            if (!fullnameVal) return alert("ກະລຸນາປ້ອນຊື່ ແລະ ນາມສະກຸນ");
+            if (!schoolVal) return alert("ກະລຸນາປ້ອນໂຮງຮຽນ");
+            if (!provinceInput.value) return alert("ກະລຸນາເລືອກແຂວງ");
+            if (!districtInput.value) return alert("ກະລຸນາເລືອກເມືອງ");
+            if (!phoneVal) return alert("ກະລຸນາປ້ອນເບີ WhatsApp");
             goToStep(2);
         });
 
-        prevStepBtn.addEventListener("click", () => {
-            goToStep(1);
-        });
+        prevStepBtn.addEventListener("click", () => goToStep(1));
 
-        // ກວດສອບກ່ອນສົ່ງຟອມ
+        // ================= ກວດສອບກ່ອນສົ່ງຟອມ =================
         document.getElementById("registrationForm").addEventListener("submit", function (e) {
             if (!courseInput.value) {
                 e.preventDefault();
-                alert("ກະລຸນາກົດເລືອກຄອສຮຽນກ່ອນສົ່ງຂໍ້ມູນ");
-                return;
+                return alert("ກະລຸນາກົດເລືອກຄອສຮຽນກ່ອນສົ່ງຂໍ້ມູນ");
+            }
+            const hasSlip = paymentSlipInput.files && paymentSlipInput.files.length > 0;
+            if (hasSlip && !paidAmountInput.value) {
+                e.preventDefault();
+                return alert("ກະລຸນາປ້ອນຈຳນວນເງິນທີ່ໂອນຕາມສະລິບ");
+            }
+            if (!studentPhotoInput.files || studentPhotoInput.files.length === 0) {
+                e.preventDefault();
+                return alert("ກະລຸນາແນບຮູບນັກຮຽນກ່ອນສົ່ງຂໍ້ມູນ");
             }
         });
     </script>
-
 </body>
 </html>
